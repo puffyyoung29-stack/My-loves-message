@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Auritah ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe6f0, #f0e6ff);
+  font-family: "Georgia", serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Start button */
+button {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: #e91e63;
+  border: none;
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+/* Message box - now black with transparency */
+#box {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  max-width: 720px;
+  background: rgba(0,0,0,0.75);
+  padding: 40px;
+  border-radius: 25px;
+  color: #ffffff;
+  line-height: 2;
+  backdrop-filter: blur(6px);
+  white-space: pre-wrap;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  text-shadow: 0px 0px 8px rgba(0,0,0,0.4);
+}
+
+/* Floating flowers and love emojis */
+.floating {
+  position: absolute;
+  bottom: -40px;
+  font-size: 26px;
+  opacity: 0.8;
+  animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Final screen */
+#final {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff3b3b, #ff7b00, #ffdd00);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  animation: fadeIn 2s ease-in;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="startLove()">❤️ Press to Begin</button>
+
+<!-- Background music: soft, romantic piano -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+</audio>
+
+<div id="box"></div>
+
+<div id="final">
+  <div>❤️ You Are My Perfect Melody ❤️</div>
+  <div style="margin-top:20px; font-size:58px;">AURITAH 💖</div>
+  <div style="font-size:24px; margin-top:15px;">Every moment with you feels magical…</div>
+</div>
+
+<script>
+var message =
+"<span style='font-size:28px; font-weight:bold; color:#ff4081;'>Hey Auritah… 💗</span>\n\n" +
+"From the moment I saw you,\n" +
+"my heart began its sweetest song.\n\n" +
+
+"<span style='color:#ff80ab;'>Your smile lights up my world…</span>\n" +
+"<span style='color:#ff80ab;'>Your laugh is my favorite sound…</span>\n\n" +
+
+"Whenever you’re near,\n" +
+"I feel at home —\n" +
+"safe, happy, and truly loved.\n\n" +
+
+"<span style='color:#ffd1dc;'>You are beautiful inside and out,\n" +
+"brighter than the stars,\n" +
+"and softer than the gentlest breeze…</span>\n\n" +
+
+"Just like this moment — \n" +
+"Just like this feeling —\n" +
+"Just like you.\n\n" +
+
+"<span style='font-size:26px; font-weight:bold; color:#ff4081;'>I LOVE YOU, AURITAH 💖</span>\n" +
+"Forever and always…";
+
+var i = 0;
+var speed = 45;
+
+function typeText() {
+  if (i < message.length) {
+    document.getElementById("box").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, speed);
+  } else {
+    setTimeout(showFinal, 2500);
+  }
+}
+
+function startLove() {
+  document.getElementById("music").play();
+  typeText();
+  createFloatingElements();
+}
+
+function createFloatingElements() {
+  setInterval(function() {
+    var element = document.createElement("div");
+    element.className = "floating";
+
+    // Mix flowers and love emojis
+    var emojis = ["🌸","🌺","💐","🌷","💮","❤️","💖","💘","💞"];
+    element.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+    element.style.left = Math.random() * 100 + "vw";
+    element.style.fontSize = (22 + Math.random() * 20) + "px";
+    document.body.appendChild(element);
+
+    setTimeout(function() {
+      element.remove();
+    }, 10000);
+  }, 400);
+}function showFinal() {
+  document.getElementById("final").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
